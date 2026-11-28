@@ -3,6 +3,15 @@ import os
 import requests
 import streamlit as st
 
+from pathlib import Path
+from dotenv import load_dotenv
+
+# Project root directory
+BASE_DIR = Path(__file__).resolve().parents[0]
+
+# Load environment variables once
+load_dotenv(BASE_DIR / ".env")
+
 # --------------------------------------------------
 # CONFIGURATION
 # --------------------------------------------------
@@ -18,6 +27,8 @@ API_BASE_URL = os.getenv(
     "VOLT_SIGHT_API_URL",
     "http://localhost:8000"
 ).rstrip("/")
+
+APP_URL = os.getenv("VOLT_SIGHT_APP_URL", "").rstrip("/")
 
 # --------------------------------------------------
 # API HELPERS
@@ -605,13 +616,14 @@ with hero_left:
     </div>
     """, unsafe_allow_html=True)
 
-    st.button(
-        "Explore Grid Intelligence  →",
-        key="explore",
-        on_click=lambda: st.toast(
-            "Open the analytics pages from the Streamlit navigation menu."
+
+    if APP_URL:
+        st.link_button("Explore VoltSight  →", APP_URL, use_container_width=False, key="explorer")
+    else:
+        st.markdown(
+            '<div class="small-copy">Configure VOLT_SIGHT_APP_URL to connect the launch button to your analytics app.</div>',
+            unsafe_allow_html=True,
         )
-    )
 
 with hero_right:
     st.html("""
