@@ -24,6 +24,8 @@ streamlit run app.py
 Note: To see the analytics in UI use the study1_daily.csv file when asked to updload CSV
 ```
 
-FastAPI docs: http://localhost:8000/docs | Streamlit: http://localhost:8501
+FastAPI docs: https://volt-sight.onrender.com/docs
+Streamlit Web page: https://volt-sight.streamlit.app/
+Streamlit Landing page: https://volt-sight-landing.streamlit.app/
 
 Source CSVs and dictionary are bundled in `backend/data`. The models are chronological research baselines, not operational forecasts. Validate definitions, feature timing, missingness, leakage and baselines before presenting results. CORS is permissive for local development; restrict it before deployment.
